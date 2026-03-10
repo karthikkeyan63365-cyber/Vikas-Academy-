@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vikas Academy — NEET | JEE | TNPSC Coaching Chennai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0B1E3F;
+      --blue: #1565C0;
+      --sky: #1E88E5;
+      --gold: #F9A825;
+      --cream: #F8F9FC;
+      --white: #FFFFFF;
+      --text: #1a1a2e;
+      --subtext: #666;
+      --green: #2e7d32;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11,30,63,0.97);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-logo-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo-text span {
+      color: var(--gold);
+    }
+
+    .nav-logo-sub {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 110px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(21,101,192,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(249,168,37,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249,168,37,0.15);
+      border: 1px solid rgba(249,168,37,0.4);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 25px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-subtitle {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .hero-courses {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .course-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 15px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Sora', sans-serif;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 20px rgba(249,168,37,0.35);
+    }
+
+    .btn-gold:hover { transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .hero-stat-label {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 56px 20px; }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .section-divider {
+      width: 40px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 3px;
+      margin: 10px 0 24px;
+    }
+
+    .inner { max-width: 480px; margin: 0 auto; }
+
+    /* ── COURSES ── */
+    .courses { background: var(--white); }
+
+    .course-card {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--blue);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card.gold-border { border-left-color: var(--gold); }
+    .course-card.green-border { border-left-color: #43a047; }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .course-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .course-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-new { background: #e3f2fd; color: var(--blue); }
+    .tag-popular { background: #fff8e1; color: #e65100; }
+    .tag-limited { background: #fce4ec; color: #c62828; }
+
+    .course-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .course-desc {
+      font-size: 0.8rem;
+      color: var(--subtext);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .course-details {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .course-detail {
+      font-size: 0.75rem;
+      color: var(--subtext);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .course-detail strong { color: var(--text); }
+
+    .course-fee {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fee-amount {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .fee-label {
+      font-size: 0.7rem;
+      color: var(--subtext);
+      display: block;
+    }
+
+    .enroll-btn {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Sora', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* ── RESULTS ── */
+    .results { background: var(--navy); }
+    .results .section-tag { color: var(--gold); }
+    .results .section-title { color: var(--white); }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .result-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .result-score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .result-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--white);
+      margin: 4px 0 2px;
+    }
+
+    .result-exam {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .results-banner {
+      background: linear-gradient(135deg, rgba(249,168,37,0.15), rgba(21,101,192,0.15));
+      border: 1px solid rgba(249,168,37,0.3);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .results-banner-num {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .results-banner-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    /* ── FACULTY ── */
+    .faculty { background: var(--cream); }
+
+    .faculty-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .faculty-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .faculty-name { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .faculty-sub { font-size: 0.75rem; font-weight: 600; color: var(--sky); margin-bottom: 4px; }
+    .faculty-exp { font-size: 0.75rem; color: var(--subtext); line-height: 1.4; }
+
+    /* ── WHY ── */
+    .why { background: var(--white); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .why-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .why-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .why-title { font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .why-desc { font-size: 0.72rem; color: var(--subtext); line-height: 1.4; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--cream); }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .contact-row:last-child { margin-bottom: 0; }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: #e3f2fd;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-label { font-size: 0.75rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .contact-val { font-size: 0.82rem; color: var(--subtext); }
+
+    .cta-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .cta-btn:hover { transform: translateY(-2px); }
+    .cta-call { background: var(--navy); color: var(--white); }
+    .cta-wa { background: #25D366; color: var(--white); }
+    .cta-visit { background: var(--gold); color: var(--navy); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-sub {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 14px;
+    }
+
+    .footer-tags {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 14px;
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ── FLOATING ── */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.5);
+      z-index: 99;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 28px rgba(37,211,102,0.8); }
+    }
+
+    /* ── ENROLL POPUP ── */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .popup-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .popup-box {
+      background: var(--white);
+      border-radius: 24px 24px 0 0;
+      padding: 28px 24px 40px;
+      width: 100%;
+      transform: translateY(100%);
+      transition: transform 0.35s ease;
+    }
+
+    .popup-overlay.show .popup-box { transform: translateY(0); }
+
+    .popup-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .popup-sub {
+      font-size: 0.82rem;
+      color: var(--subtext);
+      margin-bottom: 20px;
+    }
+
+    .popup-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: 'Sora', sans-serif;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border 0.2s;
+    }
+
+    .popup-input:focus { border-color: var(--blue); }
+
+    .popup-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'Sora', sans-serif;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .popup-close {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      color: var(--subtext);
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: 'Sora', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">🎓</div>
+      <div>
+        <div class="nav-logo-text">Vikas <span>Academy</span></div>
+        <span class="nav-logo-sub">Chennai's Trusted Coaching</span>
+      </div>
+    </div>
+    <a href="#" onclick="openPopup()" class="nav-cta">Free Demo →</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🏆 500+ Selections in 2024</div>
+    <h1 class="hero-title">Your Dream<br/><span>Exam. Cracked.</span></h1>
+    <p class="hero-subtitle">Expert coaching for NEET, JEE, TNPSC & Bank Exams — right here in Chennai.</p>
+    <div class="hero-courses">
+      <div class="course-pill">NEET</div>
+      <div class="course-pill">JEE</div>
+      <div class="course-pill">TNPSC</div>
+      <div class="course-pill">Bank Exams</div>
+      <div class="course-pill">Spoken English</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#" onclick="openPopup()" class="btn-gold">🎓 Book Free Demo Class</a>
+      <a href="tel:+919876543210" class="btn-outline">📞 Call Us Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Selections 2024</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-label">Pass Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <section class="courses">
+    <div class="inner">
+      <div class="section-tag">Our Courses</div>
+      <h2 class="section-title">What We Teach</h2>
+      <div class="section-divider"></div>
+
+      <div class="course-card">
+        <div class="course-top">
+          <div class="course-icon" style="background:#e3f2fd">🔬</div>
+          <div class="course-tag tag-popular">Most Popular</div>
+        </div>
+        <div class="course-name">NEET Coaching</div>
+        <div class="course-desc">Complete Physics, Chemistry & Biology preparation for MBBS and BDS aspirants. Daily tests, doubt sessions and full mock exams.</div>
+        <div class="course-details">
+          <div class="course-detail">📅 <strong>1 Year</strong> Course</div>
+          <div class="course-detail">👥 <strong>Batch of 30</strong></div>
+          <div class="course-detail">📝 <strong>Daily Tests</strong></div>
+        </div>
+        <div class="course-fee">
+          <div>
+            <span class="fee-label">Course Fee</span>
+            <span class="fee-amount">₹45,000/yr</span>
+          </div>
+          <a href="#" onclick="openPopup()" class="enroll-btn">Enquire Now</a>
+        </div>
+      </div>
+
+      <div class="course-card gold-border">
+        <div class="course-top">
+          <div class="course-icon" style="background:#fff8e1">⚗️</div>
+          <div class="course-tag tag-new">New Batch</div>
+        </div>
+        <div class="course-name">JEE Mains & Advanced</div>
+        <div class="course-desc">Maths, Physics & Chemistry for IIT and NIT aspirants. Problem solving approach with weekly grand tests.</div>
+        <div class="course-details">
+          <div class="course-detail">📅 <strong>2 Years</strong></div>
+          <div class="course-detail">👥 <strong>Batch of 25</strong></div>
+          <div class="course-detail">📝 <strong>Weekly Tests</strong></div>
+        </div>
+        <div class="course-fee">
+          <div>
+            <span class="fee-label">Course Fee</span>
+            <span class="fee-amount">₹55,000/yr</span>
+          </div>
+          <a href="#" onclick="openPopup()" class="enroll-btn" style="background:var(--gold);color:var(--navy)">Enquire Now</a>
+        </div>
+      </div>
+
+      <div class="course-card green-border">
+        <div class="course-top">
+          <div class="course-icon" style="background:#e8f5e9">📋</div>
+          <div class="course-tag tag-limited" style="background:#e8f5e9;color:#2e7d32">Filling Fast</div>
+        </div>
+        <div class="course-name">TNPSC Group 1, 2 & 4</div>
+        <div class="course-desc">Tamil Nadu government exam coaching with current affairs, GK, aptitude and previous year papers.</div>
+        <div class="course-details">
+          <div class="course-detail">📅 <strong>6 Months</strong></div>
+          <div class="course-detail">👥 <strong>Batch of 40</strong></div>
+          <div class="course-detail">📝 <strong>Mock Exams</strong></div>
+        </div>
+        <div class="course-fee">
+          <div>
+            <span class="fee-label">Course Fee</span>
+            <span class="fee-amount">₹18,000</span>
+          </div>
+          <a href="#" onclick="openPopup()" class="enroll-btn" style="background:#2e7d32">Enquire Now</a>
+        </div>
+      </div>
+
+      <div class="course-card" style="border-left-color:#7b1fa2">
+        <div class="course-top">
+          <div class="course-icon" style="background:#f3e5f5">🏦</div>
+          <div class="course-tag tag-new">Weekend Batch</div>
+        </div>
+        <div class="course-name">Bank Exams (IBPS, SBI)</div>
+        <div class="course-desc">Quantitative aptitude, reasoning, English & general awareness for all banking competitive exams.</div>
+        <div class="course-details">
+          <div class="course-detail">📅 <strong>4 Months</strong></div>
+          <div class="course-detail">👥 <strong>Batch of 35</strong></div>
+          <div class="course-detail">📝 <strong>Online Tests</strong></div>
+        </div>
+        <div class="course-fee">
+          <div>
+            <span class="fee-label">Course Fee</span>
+            <span class="fee-amount">₹12,000</span>
+          </div>
+          <a href="#" onclick="openPopup()" class="enroll-btn" style="background:#7b1fa2">Enquire Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results">
+    <div class="inner">
+      <div class="section-tag">Our Results</div>
+      <h2 class="section-title" style="color:white">Our Students<br/>Are Proving It</h2>
+      <div class="section-divider"></div>
+
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="result-score">685/720</div>
+          <div class="result-name">Priya S.</div>
+          <div class="result-exam">NEET 2024 · MBBS</div>
+        </div>
+        <div class="result-card">
+          <div class="result-score">AIR 1240</div>
+          <div class="result-name">Arjun K.</div>
+          <div class="result-exam">JEE Mains 2024</div>
+        </div>
+        <div class="result-card">
+          <div class="result-score">Rank 42</div>
+          <div class="result-name">Deepa M.</div>
+          <div class="result-exam">TNPSC Group 2</div>
+        </div>
+        <div class="result-card">
+          <div class="result-score">SBI PO</div>
+          <div class="result-name">Karthik R.</div>
+          <div class="result-exam">Bank Exam 2024</div>
+        </div>
+      </div>
+
+      <div class="results-banner">
+        <div class="results-banner-num">500+</div>
+        <div class="results-banner-text">Students selected in government jobs, medical and engineering colleges in 2024 alone.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section class="faculty">
+    <div class="inner">
+      <div class="section-tag">Our Teachers</div>
+      <h2 class="section-title">Expert Faculty</h2>
+      <div class="section-divider"></div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:#e3f2fd">👨‍🔬</div>
+        <div>
+          <div class="faculty-name">Dr. Rajesh Kumar</div>
+          <div class="faculty-sub">Physics — NEET & JEE</div>
+          <div class="faculty-exp">15 years experience · IIT Madras alumnus · 200+ NEET selections</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:#fff8e1">👩‍🏫</div>
+        <div>
+          <div class="faculty-name">Ms. Kavitha Rajan</div>
+          <div class="faculty-sub">Biology — NEET Specialist</div>
+          <div class="faculty-exp">12 years experience · MSc Zoology · 150+ MBBS selections</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:#e8f5e9">👨‍💼</div>
+        <div>
+          <div class="faculty-name">Mr. Senthil Nathan</div>
+          <div class="faculty-sub">TNPSC & Bank Exams</div>
+          <div class="faculty-exp">10 years experience · Former government officer · 300+ TNPSC selections</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="inner">
+      <div class="section-tag">Why Vikas Academy</div>
+      <h2 class="section-title">Why 3000+<br/>Students Trust Us</h2>
+      <div class="section-divider"></div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">📚</div>
+          <div class="why-title">Study Material</div>
+          <div class="why-desc">Free books and notes included in all courses</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📊</div>
+          <div class="why-title">Regular Tests</div>
+          <div class="why-desc">Weekly mock exams with detailed performance reports</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <div class="why-title">Doubt Sessions</div>
+          <div class="why-desc">Daily doubt clearing sessions after class</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💳</div>
+          <div class="why-title">EMI Available</div>
+          <div class="why-desc">Pay fees in easy monthly instalments</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎥</div>
+          <div class="why-title">Recorded Classes</div>
+          <div class="why-desc">Miss a class? Watch it later on your phone</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🏆</div>
+          <div class="why-title">Proven Results</div>
+          <div class="why-desc">500+ selections every year for 12 years straight</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <div class="inner">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">Visit Our Centre</h2>
+      <div class="section-divider"></div>
+
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">23, Anna Salai, Guindy,<br/>Chennai – 600 032</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Centre Timings</div>
+            <div class="contact-val">Mon–Sat: 7:00 AM – 9:00 PM<br/>Sunday: 9:00 AM – 5:00 PM</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">+91 98765 43210</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-btns">
+        <a href="tel:+919876543210" class="cta-btn cta-call">📞 Call for Admission</a>
+        <a href="https://wa.me/919876543210?text=Hi, I want to enquire about coaching at Vikas Academy" class="cta-btn cta-wa">💬 WhatsApp Us</a>
+        <a href="#" onclick="openPopup()" class="cta-btn cta-visit">🎓 Book Free Demo Class</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Vikas <span>Academy</span></div>
+    <div class="footer-sub">Chennai's Most Trusted Coaching Centre Since 2012</div>
+    <div class="footer-tags">
+      <span>NEET</span><span>·</span><span>JEE</span><span>·</span>
+      <span>TNPSC</span><span>·</span><span>Bank Exams</span><span>·</span><span>Guindy, Chennai</span>
+    </div>
+    <div class="footer-copy">Website by Choozly Web Solutions</div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/919876543210" class="float-wa" target="_blank">💬</a>
+
+  <!-- ENROLL POPUP -->
+  <div class="popup-overlay" id="popupOverlay" onclick="closePopupOutside(event)">
+    <div class="popup-box">
+      <div class="popup-title">Book Free Demo Class 🎓</div>
+      <div class="popup-sub">Fill in your details — we'll call you within 1 hour!</div>
+      <input class="popup-input" type="text" placeholder="Your Name"/>
+      <input class="popup-input" type="tel" placeholder="Mobile Number"/>
+      <select class="popup-input" style="color:#666">
+        <option value="">Select Course</option>
+        <option>NEET Coaching</option>
+        <option>JEE Mains & Advanced</option>
+        <option>TNPSC Group 1/2/4</option>
+        <option>Bank Exams (IBPS/SBI)</option>
+        <option>Spoken English</option>
+      </select>
+      <button class="popup-submit" onclick="submitEnquiry()">Submit Enquiry ✓</button>
+      <button class="popup-close" onclick="closePopup()">Maybe later</button>
+    </div>
+  </div>
+
+  <script>
+    function openPopup() {
+      document.getElementById('popupOverlay').classList.add('show');
+    }
+
+    function closePopup() {
+      document.getElementById('popupOverlay').classList.remove('show');
+    }
+
+    function closePopupOutside(e) {
+      if (e.target === document.getElementById('popupOverlay')) closePopup();
+    }
+
+    function submitEnquiry() {
+      closePopup();
+      // Show thank you toast
+      const toast = document.createElement('div');
+      toast.textContent = '✅ Enquiry sent! We\'ll call you soon.';
+      toast.style.cssText = `
+        position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
+        background:#2e7d32; color:white; padding:12px 24px; border-radius:25px;
+        font-family:Sora,sans-serif; font-size:0.85rem; font-weight:600;
+        z-index:300; box-shadow:0 4px 16px rgba(0,0,0,0.2);
+        animation: fadeIn 0.3s ease;
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+  </script>
+
+</body>
+</html>
